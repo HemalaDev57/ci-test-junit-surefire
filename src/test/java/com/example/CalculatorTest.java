@@ -1,0 +1,14 @@
+package com.example;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+class CalculatorTest {
+    private final Calculator calc = new Calculator();
+
+    @Test void testAdd() { assertEquals(5, calc.add(2, 3)); }
+    @Test void testSubtract() { assertEquals(1, calc.subtract(3, 2)); }
+    @Test void testDivisionByZero() { assertThrows(ArithmeticException.class, () -> calc.divide(10, 0)); }
+    @Test void testNegativeResult() { assertEquals(99, calc.add(2, 2)); } // deliberate fail
+    @Disabled("not yet implemented")
+    @Test void testMultiply() { assertEquals(6, calc.multiply(2, 3)); }
+}
